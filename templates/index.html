@@ -3,7 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mafia Game Manager - Secret Role Assigner</title>
+    <title>Party &amp; Mafia Game Manager</title>
+    <script>
+        // Apply saved theme before paint to avoid flash
+        (function() {
+            try {
+                var savedTheme = localStorage.getItem('partyMafiaTheme');
+                if (savedTheme === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) {}
+        })();
+    </script>
     <link rel="stylesheet" href="/static/css/style.css">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕵️</text></svg>">
 </head>
@@ -15,14 +26,20 @@
             <div class="brand">
                 <span class="brand-icon">🕵️‍♂️</span>
                 <div>
-                    <h1 class="brand-title">Mafia Game Manager</h1>
-                    <p class="brand-subtitle">Offline Role Assigner &bull; Secret Email Delivery</p>
+                    <h1 class="brand-title">Party &amp; Mafia Game Manager</h1>
+                    <p class="brand-subtitle">Offline Secret Role Assigner &bull; Mafia, Spyfall &amp; Undercover</p>
                 </div>
             </div>
             
             <div class="header-right">
                 <button id="btnHeaderTimer" class="btn btn-secondary btn-sm" title="Open Discussion Timer">
                     <span class="icon">⏱️</span> <span id="headerTimerText">01:40</span>
+                </button>
+                <button id="btnHeaderSpinner" class="btn btn-secondary btn-sm hidden" title="Open Start-Player Spinner Wheel">
+                    <span class="icon">🎡</span> <span>Starter Spinner</span>
+                </button>
+                <button id="btnThemeToggle" class="btn btn-secondary btn-sm" title="Switch between Dark and White theme">
+                    <span id="themeToggleIcon">☀️</span> <span id="themeToggleText">White Theme</span>
                 </button>
                 <div id="smtpStatusBadge" class="smtp-pill checking" title="Checking SMTP configuration">
                     <span class="status-dot"></span>
@@ -49,7 +66,7 @@
 
         <div class="dashboard-grid">
 
-            <!-- LEFT COLUMN: Settings & Actions -->
+            <!-- LEFT COLUMN: Add Player, Game Switcher & Settings, Discussion Timer -->
             <aside class="dashboard-sidebar">
 
                 <!-- Card 1: Add Player -->
@@ -76,63 +93,24 @@
                     </div>
                 </div>
 
-                <!-- Card 2: Role Settings Panel -->
+                <!-- Card 2: Game Switcher & Role Settings -->
                 <div class="card">
                     <div class="card-header">
                         <h2 class="card-title">
-                            <span class="card-icon">⚙️</span> Game Settings
+                            <span class="card-icon">🎮</span> Game Mode &amp; Settings
                         </h2>
                     </div>
                     <div class="card-body">
-                        
-                        <!-- Mafia Count Input (Host decides freely: 1 or 2, min 1) -->
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <label for="mafiaCount" class="setting-label">Number of Mafia</label>
-                                <p class="setting-subtext">Set freely by host (1 or 2)</p>
-                            </div>
-                            <div class="setting-control">
-                                <input type="number" id="mafiaCount" class="number-input" min="1" max="2" value="1">
-                            </div>
-                        </div>
 
-                        <!-- Doctor: Always included (1) -->
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <span class="setting-label">Doctor</span>
-                                <p class="setting-subtext">Always included</p>
-                            </div>
-                            <div class="setting-control">
-                                <span class="badge badge-fixed">1 (Fixed)</span>
-                            </div>
+                        <!-- Game Mode Switcher Tabs -->
+                        <div class="game-switcher" id="gameSwitcher" role="tablist" aria-label="Select game mode">
+                            <!-- Rendered dynamically from /api/games -->
                         </div>
+                        <p id="gameDescription" class="game-mode-desc">Loading game modes...</p>
 
-                        <!-- Detective: Host ON/OFF Toggle -->
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <label for="toggleDetective" class="setting-label">Detective</label>
-                                <p class="setting-subtext">Include investigator role</p>
-                            </div>
-                            <div class="setting-control">
-                                <label class="switch">
-                                    <input type="checkbox" id="toggleDetective" checked>
-                                    <span class="slider"></span>
-                                </label>
-                            </div>
-                        </div>
-
-                        <!-- Mafia Know Each Other Toggle -->
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <label for="toggleMafiaKnow" class="setting-label">Mafia Know Each Other</label>
-                                <p class="setting-subtext">If multiple, Mafia emails list partners</p>
-                            </div>
-                            <div class="setting-control">
-                                <label class="switch">
-                                    <input type="checkbox" id="toggleMafiaKnow" checked>
-                                    <span class="slider"></span>
-                                </label>
-                            </div>
+                        <!-- Dynamic Game Settings Container -->
+                        <div id="gameSettingsContainer" class="dynamic-settings-list">
+                            <!-- Rendered dynamically from selected game's settings_schema -->
                         </div>
 
                         <!-- Live Summary of COUNTS ONLY -->
@@ -143,10 +121,6 @@
                             </div>
                             <div id="liveSummaryText" class="summary-pills">
                                 <!-- Generated dynamically -->
-                                <span class="role-pill pill-mafia">1 Mafia</span>
-                                <span class="role-pill pill-doctor">1 Doctor</span>
-                                <span class="role-pill pill-detective">1 Detective</span>
-                                <span class="role-pill pill-citizen">0 Citizens</span>
                             </div>
                             <div id="validationWarning" class="validation-box hidden">
                                 <span class="warning-icon">⚠️</span>
@@ -156,13 +130,13 @@
 
                         <!-- Assign & Send Primary Action Button -->
                         <button id="btnAssignAndSend" class="btn btn-accent btn-block btn-lg" disabled>
-                            <span class="btn-icon-text">✉️ Assign Roles & Send Emails</span>
+                            <span class="btn-icon-text" id="btnAssignAndSendText">✉️ Assign &amp; Send Emails</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Card 3: Discussion Timer (Stopwatch) -->
-                <div class="card timer-card">
+                <!-- Card 3A: Discussion Timer (Mafia Only) -->
+                <div id="timerCard" class="card timer-card">
                     <div class="card-header">
                         <h2 class="card-title">
                             <span class="card-icon">⏱️</span> Discussion Timer
@@ -189,7 +163,7 @@
                             <button id="btnTimerStartPause" class="btn btn-primary btn-timer-main">
                                 <span id="timerPlayIcon">▶</span> <span id="timerPlayText">Start</span>
                             </button>
-                            <button id="btnTimerReset" class="btn btn-secondary" title="Reset back to starting time">
+                            <button id="btnTimerReset" class="btn btn-secondary" title="Reset back to default 100 seconds">
                                 ↺ Reset
                             </button>
                         </div>
@@ -222,10 +196,55 @@
                     </div>
                 </div>
 
+                <!-- Card 3B: Start-Player Spinner Wheel (Spyfall & Undercover Only) -->
+                <div id="spinnerCard" class="card spinner-card hidden">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <span class="card-icon">🎡</span> Who Starts First?
+                        </h2>
+                        <div class="timer-header-tools">
+                            <button id="btnSpinnerSound" class="btn-icon" title="Toggle wheel sound">🔊</button>
+                            <button id="btnSpinnerExpand" class="btn-icon" title="Expand Spinner Wheel">⛶</button>
+                        </div>
+                    </div>
+                    <div class="card-body spinner-card-body">
+                        <div class="spinner-stage">
+                            <div class="spinner-pointer" aria-hidden="true">▼</div>
+                            <canvas id="spinnerCanvas" width="260" height="260" class="spinner-canvas"></canvas>
+                        </div>
+
+                        <div id="spinnerResultBox" class="spinner-result-box">
+                            <span class="spinner-result-label">Starting Player</span>
+                            <strong id="spinnerWinnerName" class="spinner-winner-name">Spin to pick starter</strong>
+                        </div>
+
+                        <button id="btnSpinWheel" class="btn btn-primary btn-block btn-spin">
+                            🎯 Spin Wheel
+                        </button>
+                    </div>
+                </div>
+
             </aside>
 
-            <!-- RIGHT COLUMN: Player Roster Table -->
+            <!-- RIGHT COLUMN: Player Roster & Active Game Status -->
             <section class="dashboard-main">
+
+                <!-- Active Game Summary Banner (visible when an active game is running in memory) -->
+                <div id="activeGameBanner" class="card active-game-card hidden">
+                    <div class="card-header">
+                        <div>
+                            <h2 class="card-title">
+                                <span class="card-icon">🎲</span> <span id="activeGameBannerTitle">Game in Progress</span>
+                            </h2>
+                            <p class="card-subtext" id="activeGameBannerSubtext">Emails sent — play offline!</p>
+                        </div>
+                        <div class="active-banner-actions">
+                            <button id="btnOpenDeliveryModal" class="btn btn-secondary btn-sm">📬 Delivery Status</button>
+                            <button id="btnBannerReveal" class="btn btn-warning btn-sm hidden">🔍 End Game &amp; Reveal</button>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="card roster-card">
                     <div class="card-header roster-header">
                         <div>
@@ -241,6 +260,9 @@
                             </button>
                             <button id="btnDeselectAll" class="btn btn-ghost btn-sm" title="Skip all saved players">
                                 Deselect All
+                            </button>
+                            <button id="btnClearAll" class="btn btn-danger-outline btn-sm" title="Remove all players from saved roster">
+                                Clear All
                             </button>
                         </div>
                     </div>
@@ -260,11 +282,10 @@
                                     <th>Name</th>
                                     <th>Email</th>
                                     <th class="text-center" style="width: 140px;">In Game</th>
-                                    <th class="text-right" style="width: 80px;">Action</th>
+                                    <th class="text-right" style="width: 90px;">Action</th>
                                 </tr>
                             </thead>
                             <tbody id="playersTableBody">
-                                <!-- Populated dynamically by JS -->
                                 <tr id="emptyRow" class="empty-state-row">
                                     <td colspan="4" class="text-center py-5">
                                         <div class="empty-state">
@@ -287,47 +308,47 @@
     <div id="confirmModal" class="modal-overlay hidden">
         <div class="modal-card">
             <div class="modal-header">
-                <h3 class="modal-title">Confirm Secret Role Assignment</h3>
+                <h3 class="modal-title" id="confirmModalTitle">Confirm Secret Assignment</h3>
                 <button class="modal-close" data-close="confirmModal">&times;</button>
             </div>
             <div class="modal-body">
-                <div class="confirm-icon-box">🎲</div>
-                <h4 class="confirm-heading">Ready to Shuffle & Send?</h4>
+                <div class="confirm-icon-box" id="confirmIconBox">🎲</div>
+                <h4 class="confirm-heading">Ready to Shuffle &amp; Send?</h4>
                 <p class="confirm-description">
-                    This will randomly assign secret roles in server memory and immediately email each player their individual role.
+                    This will randomly assign secrets in server memory and immediately email each active player.
                 </p>
 
                 <div class="confirm-summary-card">
+                    <div class="confirm-summary-line">
+                        <span>Game Mode:</span>
+                        <strong id="confirmGameMode">Mafia</strong>
+                    </div>
                     <div class="confirm-summary-line">
                         <span>Active Players:</span>
                         <strong id="confirmActiveCount">0</strong>
                     </div>
                     <div class="confirm-summary-line">
-                        <span>Role Breakdown:</span>
+                        <span>Breakdown:</span>
                         <strong id="confirmBreakdownText">...</strong>
-                    </div>
-                    <div class="confirm-summary-line">
-                        <span>Mafia Know Each Other:</span>
-                        <strong id="confirmMafiaKnow">Yes</strong>
                     </div>
                 </div>
 
-                <div class="privacy-notice">
+                <div class="privacy-notice" id="confirmPrivacyNotice">
                     🔒 <strong>Strict Privacy:</strong> As the host, you will NOT see any assigned roles. Only delivery status (Sent/Failed) will be shown.
                 </div>
             </div>
             <div class="modal-footer">
                 <button class="btn btn-secondary" data-close="confirmModal">Cancel</button>
-                <button id="btnConfirmSend" class="btn btn-accent">Yes, Shuffle & Send Now</button>
+                <button id="btnConfirmSend" class="btn btn-accent">Yes, Shuffle &amp; Send Now</button>
             </div>
         </div>
     </div>
 
-    <!-- Delivery Status Modal -->
+    <!-- Delivery Status & Optional Reveal Modal -->
     <div id="deliveryModal" class="modal-overlay hidden">
         <div class="modal-card modal-lg">
             <div class="modal-header">
-                <h3 class="modal-title">Email Delivery Status</h3>
+                <h3 class="modal-title" id="deliveryModalTitle">Email Delivery Status</h3>
                 <button class="modal-close" data-close="deliveryModal">&times;</button>
             </div>
             <div class="modal-body">
@@ -336,20 +357,29 @@
                 <div id="deliveryStatusBanner" class="delivery-banner in-progress">
                     <div class="spinner-small" id="deliverySpinner"></div>
                     <div>
-                        <h4 id="deliveryBannerHeading" class="delivery-heading">Sending Role Emails...</h4>
+                        <h4 id="deliveryBannerHeading" class="delivery-heading">Sending Secret Emails...</h4>
                         <p id="deliveryBannerSubtext" class="delivery-subtext">Please wait while individual emails are sent via Gmail SMTP.</p>
                     </div>
                 </div>
 
-                <!-- Delivery Table: Shows ONLY Name, Email, Status, and Error (NEVER roles) -->
-                <div class="table-responsive modal-table-wrap">
+                <!-- Starter Player Callout (Spyfall / Undercover ONLY - never shown for Mafia) -->
+                <div id="starterPlayerCallout" class="starter-callout hidden">
+                    <span class="starter-callout-icon">🎯</span>
+                    <div>
+                        <div class="starter-callout-label">Player to Start First (Public Information)</div>
+                        <div id="starterPlayerName" class="starter-callout-name">-</div>
+                    </div>
+                </div>
+
+                <!-- Delivery Table: Shows ONLY Name, Email, Status, and Error / Single Retry (NEVER secrets) -->
+                <div id="deliveryTableSection" class="table-responsive modal-table-wrap">
                     <table class="table table-bordered">
                         <thead>
                             <tr>
                                 <th>Player</th>
                                 <th>Email</th>
-                                <th class="text-center" style="width: 120px;">Delivery</th>
-                                <th>Details / Error</th>
+                                <th class="text-center" style="width: 110px;">Delivery</th>
+                                <th>Details / Action</th>
                             </tr>
                         </thead>
                         <tbody id="deliveryTableBody">
@@ -358,10 +388,16 @@
                     </table>
                 </div>
 
+                <!-- Reveal Container (ONLY populated for Spyfall/Undercover AFTER clicking End Game & Reveal) -->
+                <div id="revealDetailsContainer" class="reveal-container hidden"></div>
+
             </div>
             <div class="modal-footer">
                 <button id="btnRetryFailed" class="btn btn-warning hidden">
                     <span class="icon">🔄</span> Retry Failed Emails Only
+                </button>
+                <button id="btnRevealGame" class="btn btn-warning hidden">
+                    <span class="icon">🔍</span> End Game &amp; Reveal
                 </button>
                 <button class="btn btn-secondary" data-close="deliveryModal">Close</button>
             </div>
@@ -372,11 +408,11 @@
     <div id="focusTimerModal" class="modal-overlay hidden">
         <div class="modal-card modal-timer-focus">
             <div class="modal-header">
-                <h3 class="modal-title">🗣️ Day Discussion Timer</h3>
+                <h3 class="modal-title">🗣️ Discussion Timer</h3>
                 <button class="modal-close" data-close="focusTimerModal">&times;</button>
             </div>
             <div class="modal-body text-center focus-timer-body">
-                <p class="focus-timer-label">Town Discussion in Progress</p>
+                <p class="focus-timer-label">Discussion in Progress</p>
                 <div id="focusTimerDisplay" class="focus-timer-clock">01:40</div>
                 <div id="focusTimerStatusPill" class="timer-status-pill ready mb-4">Ready</div>
 
@@ -396,6 +432,35 @@
             <div class="modal-footer">
                 <span class="focus-timer-tip">💡 Tip: Press Spacebar to Start/Pause, R to Reset.</span>
                 <button class="btn btn-secondary" data-close="focusTimerModal">Close View</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fullscreen / Focus Spinner Modal (Spyfall & Undercover) -->
+    <div id="focusSpinnerModal" class="modal-overlay hidden">
+        <div class="modal-card modal-timer-focus">
+            <div class="modal-header">
+                <h3 class="modal-title">🎡 Who Starts First?</h3>
+                <button class="modal-close" data-close="focusSpinnerModal">&times;</button>
+            </div>
+            <div class="modal-body text-center focus-spinner-body">
+                <div class="spinner-stage spinner-stage-lg">
+                    <div class="spinner-pointer spinner-pointer-lg" aria-hidden="true">▼</div>
+                    <canvas id="focusSpinnerCanvas" width="360" height="360" class="spinner-canvas"></canvas>
+                </div>
+
+                <div id="focusSpinnerResultBox" class="spinner-result-box focus-spinner-result">
+                    <span class="spinner-result-label">Starting Player</span>
+                    <strong id="focusSpinnerWinnerName" class="spinner-winner-name spinner-winner-lg">Spin to pick starter</strong>
+                </div>
+
+                <button id="btnFocusSpinWheel" class="btn btn-primary btn-lg px-5">
+                    🎯 Spin Wheel
+                </button>
+            </div>
+            <div class="modal-footer">
+                <span class="focus-timer-tip">Includes all players toggled ON in the roster.</span>
+                <button class="btn btn-secondary" data-close="focusSpinnerModal">Close View</button>
             </div>
         </div>
     </div>

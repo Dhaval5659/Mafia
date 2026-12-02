@@ -1,0 +1,308 @@
+[
+  {
+    "id": "airplane",
+    "name": "Airplane",
+    "category": "Travel",
+    "roles": ["Captain", "Co-Pilot", "Flight Attendant", "First Class Passenger", "Air Marshal", "Mechanic", "Nervous Tourist", "Economy Passenger"]
+  },
+  {
+    "id": "airport",
+    "name": "Airport",
+    "category": "Indian Favorites",
+    "roles": ["Immigration Officer", "Security Check Staff", "Baggage Handler", "Gate Agent", "Duty-Free Cashier", "Delayed Passenger", "Pilot", "Lounge Host"]
+  },
+  {
+    "id": "cruise_ship",
+    "name": "Cruise Ship",
+    "category": "Travel",
+    "roles": ["Ship Captain", "Bartender", "Casino Dealer", "Lifeguard", "Wealthy Vacationer", "Cruise Director", "Musician", "Executive Chef"]
+  },
+  {
+    "id": "ocean_liner",
+    "name": "Ocean Liner",
+    "category": "Travel",
+    "roles": ["Captain", "Purser", "Cook", "Rich Passenger", "Waiter", "Mechanic", "Musician", "Deckhand"]
+  },
+  {
+    "id": "passenger_train",
+    "name": "Passenger Train",
+    "category": "Travel",
+    "roles": ["Train Conductor", "Ticket Inspector", "Dining Car Cook", "Commuter", "Baggage Handler", "Backpacker", "Sleeper Car Attendant", "Engineer"]
+  },
+  {
+    "id": "railway_station",
+    "name": "Railway Station",
+    "category": "Indian Favorites",
+    "roles": ["Station Master", "TTE (Ticket Checker)", "Chai Seller", "Coolie (Porter)", "Bookstall Vendor", "RPF Constable", "Daily Commuter", "Lost Tourist"]
+  },
+  {
+    "id": "metro_train",
+    "name": "Metro Train",
+    "category": "Indian Favorites",
+    "roles": ["Metro Driver", "Token Counter Clerk", "Security Guard", "Office Commuter", "College Student", "Sleeping Passenger", "Station Announcer", "Cleaner"]
+  },
+  {
+    "id": "submarine",
+    "name": "Submarine",
+    "category": "Travel",
+    "roles": ["Commander", "Sonar Technician", "Torpedo Officer", "Navigator", "Ship Doctor", "Cook", "Radio Operator", "Engine Specialist"]
+  },
+  {
+    "id": "space_station",
+    "name": "Space Station",
+    "category": "Travel",
+    "roles": ["Mission Commander", "Flight Engineer", "Astrobiologist", "Space Tourist", "Spacewalker", "Communications Officer", "Payload Specialist", "Doctor"]
+  },
+  {
+    "id": "polar_station",
+    "name": "Polar Station",
+    "category": "Travel",
+    "roles": ["Expedition Leader", "Meteorologist", "Biologist", "Geologist", "Medic", "Radio Operator", "Cook", "Mechanic"]
+  },
+  {
+    "id": "pirate_ship",
+    "name": "Pirate Ship",
+    "category": "Classic",
+    "roles": ["Pirate Captain", "Quartermaster", "Cook", "Cannoneer", "Lookout", "Prisoner", "Cabin Boy", "Navigator"]
+  },
+  {
+    "id": "crusader_army",
+    "name": "Crusader Army",
+    "category": "Classic",
+    "roles": ["Commander", "Knight", "Archer", "Monk", "Squire", "Blacksmith", "Servant", "Scout"]
+  },
+  {
+    "id": "cathedral",
+    "name": "Cathedral",
+    "category": "Classic",
+    "roles": ["Priest", "Choir Singer", "Bell Ringer", "Tourist", "Sponsor", "Confessor", "Caretaker", "Organist"]
+  },
+  {
+    "id": "corporate_party",
+    "name": "Corporate Party",
+    "category": "Classic",
+    "roles": ["CEO", "Manager", "Accountant", "HR Representative", "Intern", "Party Crasher", "Bartender", "Entertainer"]
+  },
+  {
+    "id": "day_spa",
+    "name": "Day Spa",
+    "category": "Classic",
+    "roles": ["Masseuse", "Stylist", "Manicurist", "Makeup Artist", "Dermatologist", "Customer", "Receptionist", "Aromatherapist"]
+  },
+  {
+    "id": "embassy",
+    "name": "Embassy",
+    "category": "Classic",
+    "roles": ["Ambassador", "Diplomat", "Security Guard", "Secretary", "Visa Applicant", "Refugee", "Translator", "Government Official"]
+  },
+  {
+    "id": "military_base",
+    "name": "Military Base",
+    "category": "Classic",
+    "roles": ["General", "Colonel", "Sergeant", "Soldier", "Medic", "Sniper", "Deserter", "Radar Operator"]
+  },
+  {
+    "id": "service_station",
+    "name": "Service Station",
+    "category": "Classic",
+    "roles": ["Manager", "Auto Mechanic", "Tire Specialist", "Car Wash Attendant", "Motorist", "Biker", "Electrician", "Cashier"]
+  },
+  {
+    "id": "hospital",
+    "name": "Hospital",
+    "category": "Places",
+    "roles": ["Surgeon", "Head Nurse", "Paramedic", "Medical Resident", "Anesthesiologist", "Anxious Patient", "Hospital Director", "Radiologist"]
+  },
+  {
+    "id": "police_station",
+    "name": "Police Station",
+    "category": "Places",
+    "roles": ["Police Chief", "Detective", "Desk Sergeant", "Forensic Analyst", "Patrol Officer", "Lawyer", "Witness", "Handcuffed Suspect"]
+  },
+  {
+    "id": "school",
+    "name": "School",
+    "category": "Places",
+    "roles": ["Principal", "Math Teacher", "Gym Coach", "Cafeteria Worker", "Janitor", "School Nurse", "Student", "Class Monitor"]
+  },
+  {
+    "id": "bank",
+    "name": "Bank",
+    "category": "Places",
+    "roles": ["Bank Manager", "Cashier / Teller", "Security Guard", "Loan Officer", "Armored Truck Driver", "Vault Custodian", "Customer", "Wealthy Investor"]
+  },
+  {
+    "id": "supermarket",
+    "name": "Supermarket",
+    "category": "Places",
+    "roles": ["Store Manager", "Cashier", "Shelf Stocker", "Butcher", "Produce Specialist", "Delivery Packer", "Security Guard", "Shopper"]
+  },
+  {
+    "id": "hotel",
+    "name": "Hotel",
+    "category": "Places",
+    "roles": ["Hotel Manager", "Front Desk Clerk", "Bellhop", "Housekeeper", "VIP Guest", "Valet Parking Attendant", "Chef", "Doorman"]
+  },
+  {
+    "id": "museum",
+    "name": "Museum",
+    "category": "Places",
+    "roles": ["Museum Curator", "Tour Guide", "Security Guard", "Art Restorer", "Archaeologist", "Gift Shop Cashier", "Art Student", "Visitor"]
+  },
+  {
+    "id": "library",
+    "name": "Library",
+    "category": "Places",
+    "roles": ["Head Librarian", "Archivist", "Researcher", "College Student", "Book Restorer", "Security Guard", "Quiet Reader", "IT Technician"]
+  },
+  {
+    "id": "zoo",
+    "name": "Zoo",
+    "category": "Places",
+    "roles": ["Zookeeper", "Veterinarian", "Tour Guide", "Ticket Seller", "Wildlife Photographer", "Ice Cream Vendor", "Excited Child", "Security Guard"]
+  },
+  {
+    "id": "movie_studio",
+    "name": "Movie Studio",
+    "category": "Entertainment",
+    "roles": ["Film Director", "Lead Actor", "Lead Actress", "Camera Operator", "Stunt Double", "Makeup Artist", "Sound Engineer", "Film Producer"]
+  },
+  {
+    "id": "casino",
+    "name": "Casino",
+    "category": "Entertainment",
+    "roles": ["Pit Boss", "Blackjack Dealer", "Roulette Croupier", "Security Monitor", "High Roller", "Cocktail Server", "Slot Technician", "Bouncer"]
+  },
+  {
+    "id": "theater",
+    "name": "Theater",
+    "category": "Entertainment",
+    "roles": ["Stage Director", "Lead Performer", "Orchestra Conductor", "Usher", "Costume Designer", "Ticket Collector", "Drama Critic", "Backstage Hand"]
+  },
+  {
+    "id": "film_theatre",
+    "name": "Film Theatre",
+    "category": "Indian Favorites",
+    "roles": ["Projectionist", "Ticket Checker", "Popcorn Vendor", "Theatre Manager", "Security Guard", "Film Critic", "Loud Audience Member", "Cleaner"]
+  },
+  {
+    "id": "amusement_park",
+    "name": "Amusement Park",
+    "category": "Entertainment",
+    "roles": ["Roller Coaster Operator", "Mascot Performer", "Cotton Candy Vendor", "Game Booth Attendant", "Safety Inspector", "Excited Child", "Tired Parent", "Souvenir Seller"]
+  },
+  {
+    "id": "circus_tent",
+    "name": "Circus Tent",
+    "category": "Entertainment",
+    "roles": ["Ringmaster", "Acrobat", "Lion Tamer", "Clown", "Trapeze Artist", "Juggler", "Fire Breather", "Ticket Vendor"]
+  },
+  {
+    "id": "rock_concert",
+    "name": "Rock Concert Arena",
+    "category": "Entertainment",
+    "roles": ["Lead Guitarist", "Drummer", "Front-Row Fan", "Audio Technician", "Stage Roadie", "Venue Bouncer", "Merch Seller", "Tour Manager"]
+  },
+  {
+    "id": "restaurant",
+    "name": "Restaurant",
+    "category": "Everyday",
+    "roles": ["Head Chef", "Manager", "Waiter", "Line Cook", "Dishwasher", "Food Critic", "Cashier", "Diner"]
+  },
+  {
+    "id": "beach",
+    "name": "Beach",
+    "category": "Everyday",
+    "roles": ["Lifeguard", "Surfer", "Sunbather", "Ice Cream Seller", "Beach Photographer", "Sandcastle Builder", "Parasailing Guide", "Tourist"]
+  },
+  {
+    "id": "beach_resort",
+    "name": "Beach Resort",
+    "category": "Indian Favorites",
+    "roles": ["Lifeguard", "Surf Instructor", "Resort Manager", "Towel Attendant", "Poolside Bartender", "Vacationer", "Jet Ski Renter", "Spa Therapist"]
+  },
+  {
+    "id": "gym",
+    "name": "Gym",
+    "category": "Everyday",
+    "roles": ["Personal Trainer", "Front Desk Receptionist", "Bodybuilder", "Yoga Instructor", "Spin Class Leader", "Juice Bar Clerk", "Beginner Member", "Locker Room Attendant"]
+  },
+  {
+    "id": "university",
+    "name": "University",
+    "category": "Everyday",
+    "roles": ["Professor", "Graduate Teaching Assistant", "Freshman Student", "Campus Librarian", "Dean", "Campus Tour Guide", "Cafeteria Worker", "Janitor"]
+  },
+  {
+    "id": "art_gallery",
+    "name": "Art Gallery",
+    "category": "Everyday",
+    "roles": ["Gallery Owner", "Featured Artist", "Art Collector", "Appraiser", "Art Enthusiast", "Waiter", "Security Guard", "Sculptor"]
+  },
+  {
+    "id": "cricket_stadium",
+    "name": "Cricket Stadium",
+    "category": "Indian Favorites",
+    "roles": ["Batsman", "Bowler", "Umpire", "Commentator", "Coach", "Groundsman", "Cheerleader", "Die-Hard Fan"]
+  },
+  {
+    "id": "wedding_hall",
+    "name": "Wedding Hall",
+    "category": "Indian Favorites",
+    "roles": ["Bride", "Groom", "Pandit / Priest", "Wedding Photographer", "Catering Chef", "DJ", "Nosy Relative", "Event Planner"]
+  },
+  {
+    "id": "bollywood_set",
+    "name": "Bollywood Set",
+    "category": "Indian Favorites",
+    "roles": ["Director", "Superstar Hero", "Lead Heroine", "Choreographer", "Spot Boy", "Makeup Artist", "Action Stuntman", "Producer"]
+  },
+  {
+    "id": "temple",
+    "name": "Temple",
+    "category": "Indian Favorites",
+    "roles": ["Head Priest (Pujari)", "Devotee", "Prasad Seller", "Flower Vendor", "Shoe Keeper", "Temple Trustee", "Tourist", "Musician"]
+  },
+  {
+    "id": "hill_station",
+    "name": "Hill Station",
+    "category": "Indian Favorites",
+    "roles": ["Tour Guide", "Maggi Stall Owner", "Horse Rider", "Cable Car Operator", "Photographer", "Traveler", "Hotel Caretaker", "Forest Ranger"]
+  },
+  {
+    "id": "tea_garden",
+    "name": "Tea Garden",
+    "category": "Indian Favorites",
+    "roles": ["Estate Manager", "Tea Plucker", "Tea Taster", "Factory Supervisor", "Tour Guide", "Photographer", "Tourist", "Truck Driver"]
+  },
+  {
+    "id": "street_market",
+    "name": "Street Market",
+    "category": "Indian Favorites",
+    "roles": ["Chaat Vendor", "Clothing Stall Owner", "Bargaining Shopper", "Auto-Rickshaw Driver", "Traffic Constable", "Pickpocket", "Jewelry Seller", "Food Blogger"]
+  },
+  {
+    "id": "fort",
+    "name": "Fort",
+    "category": "Indian Favorites",
+    "roles": ["History Guide", "Ticket Checker", "Security Guard", "Souvenir Vendor", "Photographer", "Archaeologist", "Tourist", "Monkey Watcher"]
+  },
+  {
+    "id": "dhaba",
+    "name": "Dhaba",
+    "category": "Indian Favorites",
+    "roles": ["Dhaba Owner", "Tandoor Chef", "Chai Master", "Truck Driver", "Road-Trip Traveler", "Server", "Cashier", "Musician"]
+  },
+  {
+    "id": "engineering_college",
+    "name": "Engineering College",
+    "category": "Indian Favorites",
+    "roles": ["HOD (Head of Dept)", "Strict Professor", "Last-Bencher Student", "Lab Assistant", "Canteen Owner", "Hostel Warden", "Placement Coordinator", "Fresher"]
+  },
+  {
+    "id": "call_center",
+    "name": "Call Center",
+    "category": "Indian Favorites",
+    "roles": ["Team Leader", "Night-Shift Agent", "IT Support", "HR Manager", "Quality Analyst", "Angry Caller", "Cab Coordinator", "Tea Boy"]
+  }
+]

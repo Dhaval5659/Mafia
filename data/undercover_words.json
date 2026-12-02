@@ -1,0 +1,352 @@
+[
+  {
+    "id": "coffee_tea",
+    "category": "Food & Drink",
+    "pair": ["Coffee", "Tea"]
+  },
+  {
+    "id": "chai_coffee",
+    "category": "Indian Favorites",
+    "pair": ["Masala Chai", "Filter Coffee"]
+  },
+  {
+    "id": "samosa_kachori",
+    "category": "Indian Favorites",
+    "pair": ["Samosa", "Kachori"]
+  },
+  {
+    "id": "biryani_pulao",
+    "category": "Indian Favorites",
+    "pair": ["Biryani", "Pulao"]
+  },
+  {
+    "id": "dosa_idli",
+    "category": "Indian Favorites",
+    "pair": ["Dosa", "Idli"]
+  },
+  {
+    "id": "paneer_tofu",
+    "category": "Indian Favorites",
+    "pair": ["Paneer", "Tofu"]
+  },
+  {
+    "id": "roti_naan",
+    "category": "Indian Favorites",
+    "pair": ["Roti", "Naan"]
+  },
+  {
+    "id": "gulab_jamun_rasgulla",
+    "category": "Indian Favorites",
+    "pair": ["Gulab Jamun", "Rasgulla"]
+  },
+  {
+    "id": "pani_puri_bhel_puri",
+    "category": "Indian Favorites",
+    "pair": ["Pani Puri", "Bhel Puri"]
+  },
+  {
+    "id": "lassi_chaas",
+    "category": "Indian Favorites",
+    "pair": ["Lassi", "Buttermilk"]
+  },
+  {
+    "id": "dhaba_restaurant",
+    "category": "Indian Favorites",
+    "pair": ["Dhaba", "Restaurant"]
+  },
+  {
+    "id": "diwali_holi",
+    "category": "Indian Favorites",
+    "pair": ["Diwali", "Holi"]
+  },
+  {
+    "id": "cricket_baseball",
+    "category": "Indian Favorites",
+    "pair": ["Cricket", "Baseball"]
+  },
+  {
+    "id": "cricket_stadium_football_stadium",
+    "category": "Indian Favorites",
+    "pair": ["Cricket Stadium", "Football Stadium"]
+  },
+  {
+    "id": "bollywood_hollywood",
+    "category": "Indian Favorites",
+    "pair": ["Bollywood", "Hollywood"]
+  },
+  {
+    "id": "auto_rickshaw_taxi",
+    "category": "Indian Favorites",
+    "pair": ["Auto-Rickshaw", "Taxi"]
+  },
+  {
+    "id": "railway_station_airport",
+    "category": "Places & Travel",
+    "pair": ["Railway Station", "Airport"]
+  },
+  {
+    "id": "metro_passenger_train",
+    "category": "Places & Travel",
+    "pair": ["Metro Train", "Passenger Train"]
+  },
+  {
+    "id": "temple_cathedral",
+    "category": "Places & Travel",
+    "pair": ["Temple", "Cathedral"]
+  },
+  {
+    "id": "hotel_beach_resort",
+    "category": "Places & Travel",
+    "pair": ["Hotel", "Beach Resort"]
+  },
+  {
+    "id": "hospital_day_spa",
+    "category": "Places & Travel",
+    "pair": ["Hospital", "Day Spa"]
+  },
+  {
+    "id": "school_engineering_college",
+    "category": "Places & Travel",
+    "pair": ["School", "Engineering College"]
+  },
+  {
+    "id": "library_bookstore",
+    "category": "Places & Travel",
+    "pair": ["Library", "Bookstore"]
+  },
+  {
+    "id": "zoo_circus",
+    "category": "Places & Travel",
+    "pair": ["Zoo", "Circus Tent"]
+  },
+  {
+    "id": "hill_station_tea_garden",
+    "category": "Places & Travel",
+    "pair": ["Hill Station", "Tea Garden"]
+  },
+  {
+    "id": "street_market_supermarket",
+    "category": "Places & Travel",
+    "pair": ["Street Market", "Supermarket"]
+  },
+  {
+    "id": "airplane_helicopter",
+    "category": "Places & Travel",
+    "pair": ["Airplane", "Helicopter"]
+  },
+  {
+    "id": "submarine_pirate_ship",
+    "category": "Places & Travel",
+    "pair": ["Submarine", "Pirate Ship"]
+  },
+  {
+    "id": "police_station_military_base",
+    "category": "Places & Travel",
+    "pair": ["Police Station", "Military Base"]
+  },
+  {
+    "id": "amusement_park_water_park",
+    "category": "Places & Travel",
+    "pair": ["Amusement Park", "Water Park"]
+  },
+  {
+    "id": "pizza_burger",
+    "category": "Food & Drink",
+    "pair": ["Pizza", "Burger"]
+  },
+  {
+    "id": "butter_margarine",
+    "category": "Food & Drink",
+    "pair": ["Butter", "Margarine"]
+  },
+  {
+    "id": "apple_pear",
+    "category": "Food & Drink",
+    "pair": ["Apple", "Pear"]
+  },
+  {
+    "id": "chocolate_candy",
+    "category": "Food & Drink",
+    "pair": ["Chocolate", "Candy"]
+  },
+  {
+    "id": "beer_wine",
+    "category": "Food & Drink",
+    "pair": ["Beer", "Wine"]
+  },
+  {
+    "id": "ice_cream_frozen_yogurt",
+    "category": "Food & Drink",
+    "pair": ["Ice Cream", "Frozen Yogurt"]
+  },
+  {
+    "id": "soup_stew",
+    "category": "Food & Drink",
+    "pair": ["Soup", "Stew"]
+  },
+  {
+    "id": "pancake_waffle",
+    "category": "Food & Drink",
+    "pair": ["Pancake", "Waffle"]
+  },
+  {
+    "id": "cat_dog",
+    "category": "Animals",
+    "pair": ["Cat", "Dog"]
+  },
+  {
+    "id": "lion_tiger",
+    "category": "Animals",
+    "pair": ["Lion", "Tiger"]
+  },
+  {
+    "id": "dolphin_whale",
+    "category": "Animals",
+    "pair": ["Dolphin", "Whale"]
+  },
+  {
+    "id": "crocodile_alligator",
+    "category": "Animals",
+    "pair": ["Crocodile", "Alligator"]
+  },
+  {
+    "id": "eagle_hawk",
+    "category": "Animals",
+    "pair": ["Eagle", "Hawk"]
+  },
+  {
+    "id": "horse_donkey",
+    "category": "Animals",
+    "pair": ["Horse", "Donkey"]
+  },
+  {
+    "id": "frog_toad",
+    "category": "Animals",
+    "pair": ["Frog", "Toad"]
+  },
+  {
+    "id": "penguin_seal",
+    "category": "Animals",
+    "pair": ["Penguin", "Seal"]
+  },
+  {
+    "id": "rabbit_hare",
+    "category": "Animals",
+    "pair": ["Rabbit", "Hare"]
+  },
+  {
+    "id": "laptop_tablet",
+    "category": "Objects & Tech",
+    "pair": ["Laptop", "Tablet"]
+  },
+  {
+    "id": "pen_pencil",
+    "category": "Objects & Tech",
+    "pair": ["Pen", "Pencil"]
+  },
+  {
+    "id": "mirror_window",
+    "category": "Objects & Tech",
+    "pair": ["Mirror", "Window"]
+  },
+  {
+    "id": "candle_flashlight",
+    "category": "Objects & Tech",
+    "pair": ["Candle", "Flashlight"]
+  },
+  {
+    "id": "clock_watch",
+    "category": "Objects & Tech",
+    "pair": ["Clock", "Wristwatch"]
+  },
+  {
+    "id": "backpack_handbag",
+    "category": "Objects & Tech",
+    "pair": ["Backpack", "Handbag"]
+  },
+  {
+    "id": "pillow_cushion",
+    "category": "Objects & Tech",
+    "pair": ["Pillow", "Cushion"]
+  },
+  {
+    "id": "blanket_quilt",
+    "category": "Objects & Tech",
+    "pair": ["Blanket", "Quilt"]
+  },
+  {
+    "id": "sunglasses_eyeglasses",
+    "category": "Objects & Tech",
+    "pair": ["Sunglasses", "Eyeglasses"]
+  },
+  {
+    "id": "river_lake",
+    "category": "Places & Nature",
+    "pair": ["River", "Lake"]
+  },
+  {
+    "id": "mountain_hill",
+    "category": "Places & Nature",
+    "pair": ["Mountain", "Hill"]
+  },
+  {
+    "id": "forest_jungle",
+    "category": "Places & Nature",
+    "pair": ["Forest", "Jungle"]
+  },
+  {
+    "id": "desert_beach",
+    "category": "Places & Nature",
+    "pair": ["Desert", "Beach"]
+  },
+  {
+    "id": "castle_palace",
+    "category": "Places & Nature",
+    "pair": ["Castle", "Palace"]
+  },
+  {
+    "id": "bridge_tunnel",
+    "category": "Places & Nature",
+    "pair": ["Bridge", "Tunnel"]
+  },
+  {
+    "id": "fort_palace",
+    "category": "Places & Nature",
+    "pair": ["Fort", "Palace"]
+  },
+  {
+    "id": "swimming_diving",
+    "category": "Activities",
+    "pair": ["Swimming", "Diving"]
+  },
+  {
+    "id": "reading_studying",
+    "category": "Activities",
+    "pair": ["Reading", "Studying"]
+  },
+  {
+    "id": "walking_jogging",
+    "category": "Activities",
+    "pair": ["Walking", "Jogging"]
+  },
+  {
+    "id": "singing_humming",
+    "category": "Activities",
+    "pair": ["Singing", "Humming"]
+  },
+  {
+    "id": "cinema_theater",
+    "category": "Activities",
+    "pair": ["Film Theatre", "Theater"]
+  },
+  {
+    "id": "gym_yoga",
+    "category": "Activities",
+    "pair": ["Gym", "Yoga Studio"]
+  },
+  {
+    "id": "wedding_corporate_party",
+    "category": "Activities",
+    "pair": ["Wedding Hall", "Corporate Party"]
+  }
+]

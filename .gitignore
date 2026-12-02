@@ -16,6 +16,7 @@
 *.sqlite3
 mafia.db
 test_mafia.db
+data/players.json
 
 # 3. Python Bytecode, Caches & Compiles
 __pycache__/
