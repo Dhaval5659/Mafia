@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Party &amp; Mafia Game Manager</title>
+    <title>Game Manager</title>
     <script>
         // Apply saved theme before paint to avoid flash
         (function() {
@@ -26,21 +26,26 @@
             <div class="brand">
                 <span class="brand-icon">🕵️‍♂️</span>
                 <div>
-                    <h1 class="brand-title">Party &amp; Mafia Game Manager</h1>
+                    <h1 class="brand-title">Game Manager</h1>
                     <p class="brand-subtitle">Offline Secret Role Assigner &bull; Mafia, Spyfall &amp; Undercover</p>
                 </div>
             </div>
             
             <div class="header-right">
-                <button id="btnHeaderTimer" class="btn btn-secondary btn-sm" title="Open Discussion Timer">
-                    <span class="icon">⏱️</span> <span id="headerTimerText">01:40</span>
-                </button>
-                <button id="btnHeaderSpinner" class="btn btn-secondary btn-sm hidden" title="Open Start-Player Spinner Wheel">
-                    <span class="icon">🎡</span> <span>Starter Spinner</span>
-                </button>
+                <div class="header-utility-slot">
+                    <button id="btnHeaderTimer" class="btn btn-secondary btn-sm header-utility-btn" title="Open Discussion Timer">
+                        <span class="icon">⏱️</span> <span id="headerTimerText">01:40</span>
+                    </button>
+                    <button id="btnHeaderSpinner" class="btn btn-secondary btn-sm header-utility-btn hidden" title="Open Start-Player Spinner Wheel">
+                        <span class="icon">🎡</span> <span>Spinner</span>
+                    </button>
+                </div>
                 <button id="btnThemeToggle" class="btn btn-secondary btn-sm" title="Switch between Dark and White theme">
                     <span id="themeToggleIcon">☀️</span> <span id="themeToggleText">White Theme</span>
                 </button>
+                <a href="/about" class="btn btn-secondary btn-sm" title="Game rules, round counts & how to play">
+                    <span class="icon">📖</span> <span>About &amp; Rules</span>
+                </a>
                 <div id="smtpStatusBadge" class="smtp-pill checking" title="Checking SMTP configuration">
                     <span class="status-dot"></span>
                     <span id="smtpStatusText">Checking SMTP...</span>

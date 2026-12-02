@@ -68,7 +68,7 @@ def create_role_email(
 
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
-    msg["From"] = formataddr(("Party & Mafia Game Manager", sender_email))
+    msg["From"] = formataddr(("Game Manager", sender_email))
     msg["To"] = formataddr((recipient_name, recipient_email))
     msg.attach(MIMEText(text_content, "plain", "utf-8"))
     msg.attach(MIMEText(html_content, "html", "utf-8"))
@@ -130,7 +130,7 @@ def _format_html_email(subject: str, plain_body: str) -> str:
 <body style="margin: 0; padding: 20px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; background-color: #0f172a; color: #1e293b;">
   <div style="max-width: 540px; margin: 0 auto; background: #ffffff; border-radius: 12px; border: 1px solid #e2e8f0; overflow: hidden;">
     <div style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 18px 24px; color: #ffffff;">
-      <h2 style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.5px;">Party &amp; Mafia Game Manager</h2>
+      <h2 style="margin: 0; font-size: 18px; font-weight: 700; letter-spacing: 0.5px;">Game Manager</h2>
     </div>
     <div style="padding: 24px;">
       {formatted_html}
@@ -215,7 +215,7 @@ def send_single_email(
 
     msg = MIMEMultipart("alternative")
     msg["Subject"] = subject
-    msg["From"] = formataddr(("Party & Mafia Game Manager", gmail_address))
+    msg["From"] = formataddr(("Game Manager", gmail_address))
     msg["To"] = formataddr((to_name, to_email))
 
     msg.attach(MIMEText(body_text, "plain", "utf-8"))

@@ -1,4 +1,4 @@
-# 🕵️‍♂️ Party & Mafia Game Manager
+# 🕵️‍♂️ Game Manager
 
 A unified, responsive local Flask dashboard for offline party game hosts/moderators supporting three games from one place:
 - **Mafia** (`ALLOW_REVEAL = False`: strict zero-reveal guarantee—the host can NEVER see roles)

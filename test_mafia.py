@@ -201,6 +201,16 @@ class TestUnifiedFlaskAPIAndPrivacy(unittest.TestCase):
         self.assertIn("01:40", html)
         self.assertIn("spinnerCard", html)
         self.assertIn("Who Starts First?", html)
+        self.assertIn("/about", html)
+
+    def test_about_page_renders_all_games_and_rounds_info(self):
+        res = self.client.get("/about")
+        self.assertEqual(res.status_code, 200)
+        html = res.get_data(as_text=True)
+        self.assertIn("Mafia", html)
+        self.assertIn("Spyfall", html)
+        self.assertIn("Undercover", html)
+        self.assertIn("How Many Rounds", html)
 
     def test_mafia_validation_minimum_and_overflow(self):
         db.toggle_player_status(self.players[0]["id"], False, db_path=self.db_path)

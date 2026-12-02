@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About &amp; Game Rules - Game Manager</title>
+    <script>
+        (function() {
+            try {
+                if (localStorage.getItem('partyMafiaTheme') === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (e) {}
+        })();
+    </script>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📖</text></svg>">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <div class="container header-container">
+            <div class="brand">
+                <span class="brand-icon">📖</span>
+                <div>
+                    <h1 class="brand-title">About &amp; Game Guide</h1>
+                    <p class="brand-subtitle">How to Play, Round Limits &amp; Host Rules</p>
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button id="btnAboutThemeToggle" class="btn btn-secondary btn-sm" title="Switch between Dark and White theme">
+                    <span id="aboutThemeIcon">☀️</span> <span id="aboutThemeText">White Theme</span>
+                </button>
+                <a href="/" class="btn btn-primary btn-sm">
+                    <span>← Back to Game Manager</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container main-content about-container">
+
+        <!-- Hero Overview -->
+        <section class="card about-hero-card">
+            <div class="card-body about-hero-body">
+                <div>
+                    <span class="badge badge-count">3 Offline Party Games &bull; 1 Secret Email Dispatcher</span>
+                    <h2 class="about-hero-title">Welcome to Game Manager</h2>
+                    <p class="about-hero-text">
+                        Play classic social-deduction party games face-to-face with friends and family without needing paper slips or everyone installing an app. Add your players once, pick a game mode, and the app securely shuffles and emails each player's secret privately to their inbox.
+                    </p>
+                </div>
+                <div class="about-quick-nav">
+                    <a href="#game-mafia" class="btn btn-secondary btn-sm">🕵️‍♂️ Mafia</a>
+                    <a href="#game-spyfall" class="btn btn-secondary btn-sm">🌍 Spyfall</a>
+                    <a href="#game-undercover" class="btn btn-secondary btn-sm">🎭 Undercover</a>
+                    <a href="#host-tools" class="btn btn-secondary btn-sm">🔒 Tools &amp; Privacy</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Comparison Table -->
+        <section class="card">
+            <div class="card-header">
+                <h2 class="card-title"><span class="card-icon">📊</span> Game Comparison at a Glance</h2>
+            </div>
+            <div class="table-responsive">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Game</th>
+                            <th>Players</th>
+                            <th>How Many Rounds?</th>
+                            <th>Avg Time / Match</th>
+                            <th>Host Tools</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="player-name-cell">🕵️‍♂️ Mafia</td>
+                            <td>4 to 15+</td>
+                            <td><strong>3 – 6 Night/Day cycles</strong> (until Mafia caught or equals Town)</td>
+                            <td>15 – 25 mins</td>
+                            <td>⏱️ 100s Discussion Timer &bull; Strict No-Reveal</td>
+                        </tr>
+                        <tr>
+                            <td class="player-name-cell">🌍 Spyfall</td>
+                            <td>4 to 12</td>
+                            <td><strong>1 round = 6–8 mins</strong> (recommended: play 3–5 rounds / match)</td>
+                            <td>6 – 8 mins / round</td>
+                            <td>🎡 Starter Spinner &bull; End Game &amp; Reveal</td>
+                        </tr>
+                        <tr>
+                            <td class="player-name-cell">🎭 Undercover</td>
+                            <td>4 to 14</td>
+                            <td><strong>2 – 5 elimination rounds</strong> (until Undercover/Mr. White caught)</td>
+                            <td>8 – 15 mins</td>
+                            <td>🎡 Starter Spinner &bull; End Game &amp; Reveal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- 1. MAFIA GUIDE -->
+        <section id="game-mafia" class="card about-game-card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title"><span class="card-icon">🕵️‍♂️</span> 1. Mafia — Rules &amp; How to Play</h2>
+                    <p class="card-subtext">Secret teams &bull; Night actions &amp; Day debates &bull; Discreet mobile-safe emails</p>
+                </div>
+                <span class="badge badge-failed">Strict No-Reveal Mode</span>
+            </div>
+            <div class="card-body about-grid">
+                <div class="about-block">
+                    <h3>👥 Roles Explained</h3>
+                    <ul class="about-list">
+                        <li><strong>Mafia (1 or 2):</strong> Secretly chooses one player to eliminate each night. Can optionally know each other's names in their email.</li>
+                        <li><strong>Doctor (1 Fixed):</strong> Wakes up at night and chooses one player (including themselves) to save from elimination.</li>
+                        <li><strong>Detective (Optional):</strong> Wakes up at night and points at one player; the host silently nods (Mafia) or shakes head (Not Mafia).</li>
+                        <li><strong>Citizens (Everyone else):</strong> No night powers. Observe reactions, debate during the day, and vote out suspects.</li>
+                    </ul>
+                </div>
+
+                <div class="about-block">
+                    <h3>🔄 Round-by-Round Flow</h3>
+                    <ol class="about-list about-list-ordered">
+                        <li><strong>Setup:</strong> Everyone checks their email privately. (Mafia emails use compact 16px text with no colored boxes so neighbors can't peek).</li>
+                        <li><strong>Night Phase:</strong> Everyone closes their eyes. Host calls <em>Mafia</em> → <em>Doctor</em> → <em>Detective</em> silently one by one.</li>
+                        <li><strong>Day Phase:</strong> Everyone opens their eyes. Host announces who was eliminated (or saved!).</li>
+                        <li><strong>Discussion (100s Timer):</strong> Host starts the <strong>⏱️ 100-second Discussion Timer</strong>. Players argue, defend themselves, and vote to eliminate one suspect.</li>
+                    </ol>
+                </div>
+
+                <div class="about-highlight">
+                    <h4>🏁 How Many Rounds Can You Play &amp; When Does It End?</h4>
+                    <p>
+                        You keep repeating <strong>Night + Day cycles</strong> until one team wins:
+                    </p>
+                    <ul class="about-list">
+                        <li><strong>Town (Citizens) Win:</strong> All Mafia members are voted out.</li>
+                        <li><strong>Mafia Wins:</strong> Number of living Mafia equals or outnumbers the remaining Town players (e.g. 1 Mafia vs 1 Citizen, or 2 Mafia vs 2 Town).</li>
+                        <li><strong>Typical Length:</strong> With 5–6 players a game lasts <strong>2–3 rounds</strong>; with 8–12 players it lasts <strong>4–6 rounds</strong>. Once finished, click <strong>New Game</strong> to shuffle fresh roles!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SPYFALL GUIDE -->
+        <section id="game-spyfall" class="card about-game-card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title"><span class="card-icon">🌍</span> 2. Spyfall — Rules &amp; How to Play</h2>
+                    <p class="card-subtext">51 Classic &amp; Indian Locations &bull; Bluffing &amp; subtle questioning</p>
+                </div>
+                <span class="badge badge-count">51 Locations Included</span>
+            </div>
+            <div class="card-body about-grid">
+                <div class="about-block">
+                    <h3>🎯 Goal &amp; Roles</h3>
+                    <ul class="about-list">
+                        <li><strong>Citizens:</strong> Everyone except the Spy gets the exact same secret location (e.g. <em>Railway Station, Bollywood Set, Submarine</em>) plus an optional job/role at that place.</li>
+                        <li><strong>The Spy (1+):</strong> Does <strong>not</strong> know the location. Must listen closely to answers, act natural, and figure out where everyone is.</li>
+                        <li><strong>Categories:</strong> Pick from <em>Classic, Travel, Places, Entertainment, Everyday,</em> or <em>Indian Favorites</em> (Cricket Stadium, Dhaba, Wedding Hall, Temple, etc.).</li>
+                    </ul>
+                </div>
+
+                <div class="about-block">
+                    <h3>🔄 How to Play a Round</h3>
+                    <ol class="about-list about-list-ordered">
+                        <li><strong>Pick Who Starts:</strong> Spin the <strong>🎡 Starter Spinner</strong> wheel on the dashboard to pick the first questioner.</li>
+                        <li><strong>Ask Subtle Questions:</strong> Player 1 asks any other player one question about the place (e.g., <em>"Do people usually wear uniforms here?"</em>).</li>
+                        <li><strong>Pass the Turn:</strong> Whoever answered asks the next question to someone else (cannot immediately ask the person who just asked them).</li>
+                        <li><strong>Accuse or Guess:</strong> At any moment, players can vote on who the Spy is — OR the Spy can reveal themselves and guess the location.</li>
+                    </ol>
+                </div>
+
+                <div class="about-highlight">
+                    <h4>🏁 How Many Rounds Can You Play?</h4>
+                    <p>
+                        Each Spyfall deal is a fast <strong>1-round sprint</strong> (typically <strong>1 to 2 full circles of questions</strong> around the group, around 6–8 minutes):
+                    </p>
+                    <ul class="about-list">
+                        <li><strong>Round Ends Immediately When:</strong> Players unanimously vote out a suspect, OR the Spy guesses the location, OR everyone agrees time is up and votes.</li>
+                        <li><strong>Recommended Match:</strong> Play <strong>3 to 5 rounds</strong> in a session (hit <strong>New Game</strong> after <strong>End Game &amp; Reveal</strong> to deal a new location each round).</li>
+                        <li><strong>Optional Scoring:</strong> Spy gets +2 pts if they guess the location or escape; Citizens get +1 pt each if they catch the Spy.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. UNDERCOVER GUIDE -->
+        <section id="game-undercover" class="card about-game-card">
+            <div class="card-header">
+                <div>
+                    <h2 class="card-title"><span class="card-icon">🎭</span> 3. Undercover — Rules &amp; How to Play</h2>
+                    <p class="card-subtext">70 Word Pairs &bull; Civilians vs Undercover vs Mr. White</p>
+                </div>
+                <span class="badge badge-fixed">70 Word Pairs</span>
+            </div>
+            <div class="card-body about-grid">
+                <div class="about-block">
+                    <h3>📝 Secret Word Distribution</h3>
+                    <ul class="about-list">
+                        <li><strong>Civilians (Majority):</strong> All receive the same secret word (e.g. <em>Masala Chai</em> or <em>Samosa</em>).</li>
+                        <li><strong>Undercover (1 or 2):</strong> Receives a closely related word (e.g. <em>Filter Coffee</em> or <em>Kachori</em>). <strong>Important:</strong> Undercover players are NEVER told they are undercover—they have to figure it out from others' clues!</li>
+                        <li><strong>Mr. White (Optional):</strong> Receives <strong>NO word</strong> at all and must bluff based on everyone else's clues.</li>
+                    </ul>
+                </div>
+
+                <div class="about-block">
+                    <h3>🔄 Round-by-Round Flow</h3>
+                    <ol class="about-list about-list-ordered">
+                        <li><strong>Pick Starter:</strong> Spin the <strong>🎡 Starter Spinner</strong> wheel to pick who gives the first clue.</li>
+                        <li><strong>Describe Your Word:</strong> Going clockwise, every living player says <strong>one short phrase or word</strong> describing their secret word without saying the word itself.</li>
+                        <li><strong>Discuss &amp; Vote:</strong> After everyone gives a clue, players discuss who sounds suspicious and vote out 1 player.</li>
+                        <li><strong>Mr. White's Last Chance:</strong> If Mr. White is voted out, they get one shot to guess the Civilians' word—if right, Mr. White wins immediately!</li>
+                    </ol>
+                </div>
+
+                <div class="about-highlight">
+                    <h4>🏁 How Many Rounds Can You Play?</h4>
+                    <p>
+                        Keep playing <strong>clue + elimination rounds</strong> (with new clues each round) until one group wins:
+                    </p>
+                    <ul class="about-list">
+                        <li><strong>Civilians Win:</strong> Both Undercover and Mr. White are eliminated.</li>
+                        <li><strong>Undercover Wins:</strong> Only 2 players remain (e.g. 1 Civilian + 1 Undercover), or Undercover outlasts the Civilians.</li>
+                        <li><strong>Typical Length:</strong> Usually <strong>2 to 5 elimination rounds</strong> per game depending on group size (4–12 players). Use <strong>End Game &amp; Reveal</strong> to check both words at the end!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. HOST TOOLS & PRIVACY -->
+        <section id="host-tools" class="card">
+            <div class="card-header">
+                <h2 class="card-title"><span class="card-icon">🔒</span> Host Privacy, Tools &amp; Best Practices</h2>
+            </div>
+            <div class="card-body about-grid">
+                <div class="about-block">
+                    <h3>🛡️ Zero-Leak Security</h3>
+                    <ul class="about-list">
+                        <li><strong>No Roles Stored on Disk:</strong> The SQLite database (<code>mafia.db</code>) stores only player names, emails, and ON/OFF toggles.</li>
+                        <li><strong>Mafia No-Reveal Lock:</strong> Mafia strictly blocks revealing roles on the server and UI so the host can never accidentally spoil the game.</li>
+                        <li><strong>In-Memory Retries:</strong> Failed email retries reuse the in-memory assignment until you click <strong>New Game</strong> or close the server.</li>
+                    </ul>
+                </div>
+                <div class="about-block">
+                    <h3>🛠️ Built-in Host Utilities</h3>
+                    <ul class="about-list">
+                        <li><strong>⏱️ 100s Discussion Timer (Mafia):</strong> Defaults to 100 seconds, supports presets, <code>+30s</code>/<code>-10s</code>, Web Audio chime, and fullscreen mode (<code>Space</code> to pause, <code>R</code> to reset to 100s).</li>
+                        <li><strong>🎡 Starter Spinner (Spyfall &amp; Undercover):</strong> Fair cryptographic wheel containing all active players to pick who begins the game.</li>
+                        <li><strong>☀️ White / Dark Theme:</strong> Switch between Mafia Dark Noir and White Theme anytime from the header.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        (function() {
+            const btn = document.getElementById('btnAboutThemeToggle');
+            const icon = document.getElementById('aboutThemeIcon');
+            const text = document.getElementById('aboutThemeText');
+
+            function syncThemeBtn() {
+                const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+                icon.textContent = isLight ? '🌙' : '☀️';
+                text.textContent = isLight ? 'Dark Theme' : 'White Theme';
+            }
+
+            btn.addEventListener('click', () => {
+                const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+                const next = isLight ? 'dark' : 'light';
+                if (next === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                } else {
+                    document.documentElement.removeAttribute('data-theme');
+                }
+                localStorage.setItem('partyMafiaTheme', next);
+                syncThemeBtn();
+            });
+
+            syncThemeBtn();
+        })();
+    </script>
+</body>
+</html>

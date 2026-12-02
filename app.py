@@ -105,6 +105,12 @@ def index():
     return render_template("index.html")
 
 
+@app.route("/about")
+def about():
+    """Render the About & Game Rules Guide page."""
+    return render_template("about.html")
+
+
 # --------------------------------------------------------------------------
 # Player Management API Endpoints
 # --------------------------------------------------------------------------
@@ -529,7 +535,7 @@ if __name__ == "__main__":
     port = int(os.getenv("PORT", 5000))
     debug_mode = os.getenv("DEBUG", os.getenv("FLASK_DEBUG", "False")).lower() in ("true", "1", "yes")
     print("==================================================")
-    print(f"  Party & Mafia Game Manager running at http://localhost:{port}")
+    print(f"  Game Manager running at http://localhost:{port}")
     print(f"  Games available: {[g['name'] for g in games.get_available_games()]}")
     print("==================================================")
     app.run(host="0.0.0.0", port=port, debug=debug_mode)
